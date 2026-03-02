@@ -155,7 +155,9 @@ DLL のファイル名がハイフン区切り (`sample-plugin-using-rust.dll`) 
 
 ## ライセンス
 
-本プロジェクトは配布を目的としない検証用プロジェクトです。OBS Studio は GPL-2.0 ライセンスで配布されているため、OBS SDK を利用するプラグインを配布する場合は GPL-2.0 互換のライセンスが必要です。
+GPL-2.0 License。詳細は [LICENSE](LICENSE) を参照してください。
+
+OBS Studio および obs-plugintemplate が GPL-2.0 で配布されており、本プロジェクトは `obs.lib` にリンクするため、同じく GPL-2.0 を採用しています。
 
 ## 更新履歴
 
