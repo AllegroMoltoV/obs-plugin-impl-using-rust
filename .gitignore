@@ -1,0 +1,4 @@
+/target
+/sample-plugin-using-rust/.deps
+/sample-plugin-using-rust/build_*
+/.tmp

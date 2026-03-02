@@ -1,0 +1,3 @@
+[submodule "sample-plugin-using-rust"]
+	path = sample-plugin-using-rust
+	url = https://github.com/obsproject/obs-plugintemplate.git

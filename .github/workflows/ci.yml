@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: fmt / clippy / build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache OBS SDK
+        id: cache-obs-sdk
+        uses: actions/cache@v4
+        with:
+          path: sample-plugin-using-rust/.deps
+          key: obs-sdk-${{ hashFiles('sample-plugin-using-rust/buildspec.json') }}
+
+      - name: Download OBS SDK via CMake
+        if: steps.cache-obs-sdk.outputs.cache-hit != 'true'
+        working-directory: sample-plugin-using-rust
+        run: cmake --preset windows-x64 .
+
+      - name: cargo fmt
+        run: cargo fmt --check
+
+      - name: cargo clippy
+        run: cargo clippy -- -D warnings
+
+      - name: cargo build
+        run: cargo build --release
